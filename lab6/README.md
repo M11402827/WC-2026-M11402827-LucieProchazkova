@@ -191,8 +191,6 @@ No, I can't conclude. The UE log proves that multiple PRACH transmissions were a
 
 *Figure: Msg2 RAR*
 
-### Task 3 — Step 2: Msg2 RAR
-
 - RAR frame number= `15702`
 - RA-RNTI= `57`
 - RAPID= `40`
@@ -207,3 +205,89 @@ Yes, it does. The RAR contains `RAPID = 40`, which matches the successful UE-log
 
 The Temporary C-RNTI gives the UE a temporary radio identity for the following Random Access and RRC signaling. The same RNTI should appear again in the `RRCSetupRequest` context as the UE proceeds with Msg3.
 
+## 9. Task 4: RRC Connection Setup — 20 points
+
+### Step 1: Find Msg3 RRCSetupRequest — 5 points
+
+![Msg3 RRCSetupRequest](images/msg3.png)<br>
+
+*Figure: Msg3 RRCSetupRequest*
+
+- RRCSetupRequest frame number= `36707`
+- Context RNTI= `18752`
+- ue-Identity type= `randomValue`
+- establishmentCause= `mo-Signalling`
+
+1. Does the Context RNTI match the RAR Temporary C-RNTI from Task 3, Step 2? What does this comparison indicate?
+
+   Yes, it does. The `Context RNTI = 18752` matches the `Temporary C-RNTI = 18752` assigned in the RAR, which confirms that the RRCSetupRequest belongs to the same UE Random Access attempt that received the RAR.
+
+2. Can the RRC connection be considered complete when only RRCSetupRequest has been observed? Why or why not?
+
+   No, it cannot, because `RRCSetupRequest` is only the UE's request to establish an RRC connection and the gNB must still send `RRCSetup` and the UE must respond with `RRCSetupComplete` before the RRC connection setup is complete.
+
+### Step 2: Find Msg4 RRCSetup — 6 points
+
+![Msg2 RAR](images/msg4.png)<br>
+
+*Figure: Msg2 RAR*
+
+- RRCSetup frame number= `36708`
+- Context RNTI= `18752`
+- rrc-TransactionIdentifier= `3`
+- Contention Resolution present= `Yes`
+- SRB identity= `1`
+
+1. Is this message sent from the UE to the gNB or from the gNB to the UE? What role does it play in the four-step Random Access/RRC Setup procedure?
+
+   This message is sent from the gNB to the UE**. It corresponds to Msg4 of the four step Random Access procedure and carries the `RRCSetup` message while also completing contention resolution for the UE.
+
+2. Contention Resolution and RRCSetup appear in the same downlink message, which also contains SRB1 and masterCellGroup. What is the gNB completing or configuring here?
+
+   The gNB is completing the Random Access contention resolution and configuring the UE's initial RRC connection, including `SRB1` and the `masterCellGroup` parameters required for dedicated signaling.
+
+### Step 3: Find RRCSetupComplete — 5 points
+
+![RRCSetupComplete](images/rrc_setup_complete.png)<br>
+
+*Figure: RRCSetupComplete*
+
+- RRCSetupComplete frame number= `36729`
+- Context RNTI= `18752`
+- rrc-TransactionIdentifier= `3`
+- selectedPLMN-Identity= `1`
+
+1. Do this packet's RNTI and transaction ID match the earlier RAR and RRCSetup? What does this prove?
+
+   Yes, it does. The `Context RNTI = 18752` matches the Temporary C-RNTI assigned in the RAR and `rrc-TransactionIdentifier = 3` matches the transaction identifier in the `RRCSetup`, so this proves that the `RRCSetupComplete` belongs to the same UE and is the response to the `RRCSetup` transaction.
+
+2. Which procedure is completed by RRCSetupComplete? Even if it carries a dedicatedNAS-Message, can you conclude that 5GC Registration is complete?
+
+   The `RRCSetupComplete` complete the RRC connection setup procedure. No, I cannot conclude, because the presence of a `dedicatedNAS-Message` does not prove that 5GC Registration is complete, it only shows that NAS signaling is being carried over the new established RRC connection.
+
+### Step 4: Confirm the RRC state — 4 points
+
+![RRC state](images/rrc_state.png)<br>
+
+*Figure: RRC state*
+
+- 4-Step RA procedure succeeded= line `125`
+- Received NR_RRCSetup= line `126`
+- State = NR_RRC_CONNECTED= line `128`
+- Generating RRCSetupComplete= line `131`
+
+1. Why is `4-Step RA procedure succeeded` alone insufficient to prove that RRC Connection Setup is complete?
+
+  The `4-Step RA procedure succeeded` only proves that the Random Access procedure completed successfully. The UE must still receive and process `RRCSetup` and complete the RRC connection procedure.
+
+2. What does `State = NR_RRC_CONNECTED` prove? Does it also prove that 5GC Registration and PDU Session establishment are complete?
+
+  The `State = NR_RRC_CONNECTED` proves that the UE successfully established the RRC connection with the gNB. It does not prove that 5GC Registration or PDU Session establishment is complete.
+
+## 10. Task 5: The Complete NTN Procedure, Compared With Terrestrial NR — 25 points
+
+### Step 1: Draw the NTN initial access MSC — 10 points
+
+### Step 2: Compare against the terrestrial procedure — 10 points
+
+### Step 3: Separate protocol differences from parameter differences — 5 points
