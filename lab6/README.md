@@ -288,7 +288,7 @@ The Temporary C-RNTI gives the UE a temporary radio identity for the following R
 
 ### Step 1: Draw the NTN initial access MSC — 10 points
 
-![NTN initial access MSC](images/diagram_2.png)<br>
+![NTN initial access MSC](images/digram_2.png)<br>
 
 *Figure: NTN initial access MSC*
 
@@ -296,11 +296,11 @@ The Temporary C-RNTI gives the UE a temporary radio identity for the following R
 
 | Item | Lab 5 (terrestrial) | Lab 6 (NTN LEO) | Same or different | Your Lab 6 evidence |
 |---|---|---|---|---|
-| Message sequence and message names | MIB/SIB1 → Msg1 PRACH → Msg2 RAR → Msg3 RRCSetupRequest → Msg4 RRCSetup → RRCSetupComplete → RRC_CONNECTED | The same Msg1–Msg4 and RRC Setup sequence is used, with NTN channel initialization and SIB19 added before Random Access | Mostly same | UE log lines `125–131`; Wireshark frames `36700`, `36707`, `36708`, `36729` |
+| Message sequence and message names | MIB/SIB1 → Msg1 PRACH → Msg2 RAR → Msg3 RRCSetupRequest → Msg4 RRCSetup → RRCSetupComplete → RRC_CONNECTED | The same Msg1–Msg4 and RRC Setup sequence is used, with NTN channel initialization and SIB19 added before Random Access | Same | UE log lines `125–131`; Wireshark frames `36700`, `36707`, `36708`, `36729` |
 | System information the UE must read | UE reads MIB and SIB1 before Random Access | UE reads MIB, SIB1, and NTN-specific SIB19 | Different | SIB19 Wireshark frame `36`; `Found SIB19` at UE log line `109` |
-| Timing relationship between Msg2 and Msg3 | Terrestrial propagation delay is very small, so Msg3 follows the RAR using normal terrestrial timing | NTN requires additional timing compensation because of the long satellite propagation delay; the UE uses `k_offset = 40 ms` and NTN timing-advance compensation | Different | UE log line `112`: `k_offset = 40 ms`, `total_ta_ms = 37.649771 ms` |
-| Number of Msg1 transmissions | One PRACH transmission was observed in Lab 5: `frame.slot 553.19`, `preambleIndex = 16` | Two PRACH transmissions were observed: `353.4 / 44` and `367.4 / 40`; the second belongs to the successful chain | Different | UE PRACH log entries; successful `preambleIndex = 40` with matching `RAPID = 40` |
-| Source of timing advance | Timing adjustment is mainly obtained through the normal RAR timing-advance mechanism | NTN additionally uses SIB19 timing/drift and satellite ephemeris information to calculate compensation | Different | SIB19: `ta-Common-r17 = 4627000`, `ta-CommonDrift-r17 = -230000`; UE log line `112` |
+| Timing relationship between Msg2 and Msg3 | Terrestrial propagation delay is small, so Msg3 is after the RAR using normal terrestrial timing | NTN requires additional timing compensation because of the long satellite propagation delay | Different | UE log line `112`: `k_offset = 40 ms`, `total_ta_ms = 37.649771 ms` |
+| Number of Msg1 transmissions | One PRACH transmission was observed in  | Two PRACH transmissions were observed | Different | Lab 5: `frame.slot 553.19`, `preambleIndex = 16`; Lab6: `353.4 / 44` and `367.4 / 40`; the second belongs to the successful chain: `preambleIndex = 40` with matching `RAPID = 40` |
+| Source of timing advance | Timing adjustment is mainly obtained through the normal RAR timing-advance mechanism | NTN additionally uses SIB19 timing and satellite information to calculate timing compensation | Different | SIB19: `ta-Common-r17 = 4627000`, `ta-CommonDrift-r17 = -230000`; UE log line `112` |
 | Final RRC state | `RRC_CONNECTED` | `NR_RRC_CONNECTED` | Same | UE log line `128`: `State = NR_RRC_CONNECTED` |
 
 ### Step 3: Separate protocol differences from parameter differences — 5 points
@@ -316,4 +316,4 @@ The Temporary C-RNTI gives the UE a temporary radio identity for the following R
 
 2. Does `RRC_CONNECTED` mean the same thing in both labs?
 
-Yes, it does. In both Lab 5 and Lab 6, `RRC_CONNECTED` means that the UE has successfully established an RRC connection with the gNB. In Lab 5, it proves that terrestrial Random Access and RRC connection setup completed successfully and in Lab 6, it proves the same RRC result over the NTN LEO radio channel, after the UE handled the additional satellite delay, Doppler, and NTN timing compensation.
+Yes, it does. In both Lab 5 and Lab 6, `RRC_CONNECTED` means that the UE has successfully established an RRC connection with the gNB. In Lab 5, it proves that terrestrial Random Access and RRC connection setup completed successfully and in Lab 6, it proves the same RRC result over the NTN LEO radio channel, after the UE handled the additional satellite delay, Doppler and NTN timing compensation.
