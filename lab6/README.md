@@ -228,9 +228,9 @@ The Temporary C-RNTI gives the UE a temporary radio identity for the following R
 
 ### Step 2: Find Msg4 RRCSetup — 6 points
 
-![Msg2 RAR](images/msg4.png)<br>
+![Msg4 RRCSetup](images/msg4.png)<br>
 
-*Figure: Msg2 RAR*
+*Figure: Msg4 RRCSetup*
 
 - RRCSetup frame number= `36708`
 - Context RNTI= `18752`
@@ -240,7 +240,7 @@ The Temporary C-RNTI gives the UE a temporary radio identity for the following R
 
 1. Is this message sent from the UE to the gNB or from the gNB to the UE? What role does it play in the four-step Random Access/RRC Setup procedure?
 
-   This message is sent from the gNB to the UE**. It corresponds to Msg4 of the four step Random Access procedure and carries the `RRCSetup` message while also completing contention resolution for the UE.
+   This message is sent from the gNB to the UE. It corresponds to Msg4 of the four step Random Access procedure and carries the `RRCSetup` message while also completing contention resolution for the UE.
 
 2. Contention Resolution and RRCSetup appear in the same downlink message, which also contains SRB1 and masterCellGroup. What is the gNB completing or configuring here?
 
@@ -299,7 +299,7 @@ The Temporary C-RNTI gives the UE a temporary radio identity for the following R
 | Message sequence and message names | MIB/SIB1 → Msg1 PRACH → Msg2 RAR → Msg3 RRCSetupRequest → Msg4 RRCSetup → RRCSetupComplete → RRC_CONNECTED | The same Msg1–Msg4 and RRC Setup sequence is used, with NTN channel initialization and SIB19 added before Random Access | Same | UE log lines `125–131`; Wireshark frames `36700`, `36707`, `36708`, `36729` |
 | System information the UE must read | UE reads MIB and SIB1 before Random Access | UE reads MIB, SIB1, and NTN-specific SIB19 | Different | SIB19 Wireshark frame `36`; `Found SIB19` at UE log line `109` |
 | Timing relationship between Msg2 and Msg3 | Terrestrial propagation delay is small, so Msg3 is after the RAR using normal terrestrial timing | NTN requires additional timing compensation because of the long satellite propagation delay | Different | UE log line `112`: `k_offset = 40 ms`, `total_ta_ms = 37.649771 ms` |
-| Number of Msg1 transmissions | One PRACH transmission was observed in  | Two PRACH transmissions were observed | Different | Lab 5: `frame.slot 553.19`, `preambleIndex = 16`; Lab6: `353.4 / 44` and `367.4 / 40`; the second belongs to the successful chain: `preambleIndex = 40` with matching `RAPID = 40` |
+| Number of Msg1 transmissions | One PRACH transmission was observed.  | Two PRACH transmissions were observed. | Different | Lab 5: `frame.slot 553.19`, `preambleIndex = 16`; Lab6: `353.4 / 44` and `367.4 / 40`; the second belongs to the successful chain: `preambleIndex = 40` with matching `RAPID = 40` |
 | Source of timing advance | Timing adjustment is mainly obtained through the normal RAR timing-advance mechanism | NTN additionally uses SIB19 timing and satellite information to calculate timing compensation | Different | SIB19: `ta-Common-r17 = 4627000`, `ta-CommonDrift-r17 = -230000`; UE log line `112` |
 | Final RRC state | `RRC_CONNECTED` | `NR_RRC_CONNECTED` | Same | UE log line `128`: `State = NR_RRC_CONNECTED` |
 
