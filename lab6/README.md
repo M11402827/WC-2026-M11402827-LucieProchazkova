@@ -85,8 +85,6 @@ The propagation delay 20 ms is the RFsimulator delay parameter and the first obs
 
 ### Step 1: Find MIB and SIB1 — 8 points
 
-### Task 2 — Step 1: MIB and SIB1
-
 - MIB frame number= `1`
 - MIB transport channel= `BCH`
 - SIB1 frame number= `2`
@@ -111,7 +109,6 @@ Because the UE must decode MIB and SIB1 to provide the basic cell and access con
 
 ### Step 2: Find SIB19 — 12 points
 
-### Task 2 — Step 2: SIB19
 
 - SIB19 frame number= `36`
 - Transport channel= `DL-SCH`
@@ -158,5 +155,55 @@ UE log evidence shows that:
 
 *Figure: UE log*
 
+## 8. Task 3: Random Access — 20 points
 
+### Step 1: Find Msg1 PRACH — 10 points
+
+![Msg1 PRACH](images/prach.png)<br>
+
+*Figure: Msg1 PRACH*
+
+- Number of PRACH transmissions in UE log= `2`
+- Successful-chain PRACH frame.slot= `367.4`
+- Successful-chain preambleIndex= `40`
+
+The UE first transmitted PRACH at `353.4` using `preambleIndex = 44`. It then transmitted a second PRACH at `367.4` using `preambleIndex = 40`. The second transmission belongs to the successful Random Access chain because the UE later received a RAR containing the intended RAPID `40`.
+
+![RACH Preamble chosen](images/prach_wireshark.png)<br>
+
+*Figure: RACH Preamble chosen*
+
+- PRACH tracer frame number= `15463`
+- RAPID= `40`
+- RACH Attempt Number= `0`
+
+1. Which preambleIndex in the UE log matches the RAPID in the gNB tracer? What does this comparison indicate?
+
+The successful UE-log `preambleIndex = 40` is the same as in the Wireshark `RAPID = 40`, which is confirming that the gNB tracer saw the same PRACH preamble transmitted by the UE.
+
+2. If the UE log contains multiple PRACH transmissions but the gNB tracer shows only one RAPID, can you conclude that the other PRACH transmissions were never sent? Why or why not?
+
+No, I can't conclude. The UE log proves that multiple PRACH transmissions were attempted, but the tracer only shows the preamble that the gNB successfully detected. So, the absence of another RAPID in the tracer does not prove that the UE never transmitted other PRACH.
+
+### Step 2: Find Msg2 RAR — 10 points
+
+![Msg2 RAR](images/msg2_rar.png)<br>
+
+*Figure: Msg2 RAR*
+
+### Task 3 — Step 2: Msg2 RAR
+
+- RAR frame number= `15702`
+- RA-RNTI= `57`
+- RAPID= `40`
+- Timing Advance= `22`
+- Temporary C-RNTI= `61961`
+
+1. Does the RAR RAPID match the preambleIndex from the successful chain in Step 1? What does this indicate?
+
+Yes, it does. The RAR contains `RAPID = 40`, which matches the successful UE-log in message `preambleIndex = 40`.
+
+2. What is the purpose of the Temporary C-RNTI assigned by the gNB in the RAR? In which later RRC message should the same RNTI appear again?
+
+The Temporary C-RNTI gives the UE a temporary radio identity for the following Random Access and RRC signaling. The same RNTI should appear again in the `RRCSetupRequest` context as the UE proceeds with Msg3.
 
