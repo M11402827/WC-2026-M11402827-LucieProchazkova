@@ -61,15 +61,15 @@ This task uses the UE log to confirm that the UE loaded the LEO satellite channe
 
 ### Task 1 — LEO Channel and Initial Synchronization
 
-- Satellite orbit height: `600.000000 km`
-- Configured propagation delay: `20.000000 ms`
-- Observed downlink delay: `18.885125 ms`
-- Observed DL Doppler shift: `57.341459 kHz`
-- PCI: `0`
+- Satellite orbit height= `600.000000 km`
+- Configured propagation delay= `20.000000 ms`
+- Observed downlink delay= `18.885125 ms`
+- Observed DL Doppler shift= `57.341459 kHz`
+- PCI= `0`
 
 1. What do propagation delay and the first Downlink delay represent? Why might their values not be exactly the same?
 
-   The propagation delay 20 ms is the RFsimulator delay parameter and the first observed downlink delay 18.885125 ms is the satellite to UE propagation delay. They are not the same because the observed delay changes with the satellite position and motion in the simlulation.
+The propagation delay 20 ms is the RFsimulator delay parameter and the first observed downlink delay 18.885125 ms is the satellite to UE propagation delay. They are not the same because the observed delay changes with the satellite position and motion in the simlulation.
 
 2. Which line proves that the UE successfully found and synchronized with the cell?
 
@@ -80,4 +80,83 @@ This task uses the UE log to confirm that the UE loaded the LEO satellite channe
 ![LEO channel model loaded](images/leo_init.png)<br>
 
 *Figure: LEO Channel and Initial Synchronization*
+
+## 7. Task 2: NR and NTN System Information — 20 points
+
+### Step 1: Find MIB and SIB1 — 8 points
+
+### Task 2 — Step 1: MIB and SIB1
+
+- MIB frame number= `1`
+- MIB transport channel= `BCH`
+- SIB1 frame number= `2`
+- SIB1 transport channel= `DL-SCH`
+- SIB1 trackingAreaCode= `40960`
+
+1. Why do MIB and SIB1 appear repeatedly in the PCAP instead of only once?
+
+Because the MIB and SIB1 must be broadcasted periodically by the gNB so that UE going into the cell at different times can obtain the system information required for the access.
+
+2. Even in an NTN experiment, why must the UE obtain MIB and SIB1 before continuing the access procedure?
+
+Because the UE must decode MIB and SIB1 to provide the basic cell and access configuration needed before the UE can continue with Random Access.
+
+![MIB](images/MIB.png)<br>
+
+*Figure: MIB*
+
+![SIB1](images/S1B.png)<br>
+
+*Figure: SIB1*
+
+### Step 2: Find SIB19 — 12 points
+
+### Task 2 — Step 2: SIB19
+
+- SIB19 frame number= `36`
+- Transport channel= `DL-SCH`
+- ntn-UlSyncValidityDuration-r17= `s5`
+- cellSpecificKoffset-r17= `40`
+- ta-Common-r17= `4627000`
+- ta-CommonDrift-r17= `-230000`
+- ephemerisInfo-r17 type= `positionVelocity-r17`
+
+![SIB19](images/nr19.png)<br>
+
+*Figure: SIB19*
+
+UE log evidence shows that:
+
+![UE log](images/uelog1.png)<br>
+
+*Figure: UE log*
+
+
+![UE log](images/uelog.png)<br>
+
+*Figure: UE log*
+
+- `Found SIB19`= line `109`
+- `k_offset = 40 ms (40 slots)`= line `112`
+- `total_ta_ms= 37.649771 ms`
+- `total_ta_drift= -92.171551 µs/s`
+- `computed timing_advance= 289119 samples`
+
+1. Compared with MIB and SIB1, what additional type of information does SIB19 provide?
+
+   The SIB19 provides the NTN specific information, which is uplink synchronization validity, timing offset, common timing advance and drift and satellite position and velocity.
+
+2. Why does an NTN UE need timing/drift and satellite position/velocity information?
+
+   Because the UE needs this information to compensate for the changing propagation delay and Doppler effects, which are caused by the motion of the satellite so that the uplink transmissions remain synchronized with the gNB.
+
+3. Does Wireshark's `cellSpecificKoffset-r17` correspond to `k_offset` in the UE log? What does this comparison prove?
+
+   Yes, it does. The wireshark shows message `cellSpecificKoffset-r17 = 40` and the UE log shows `k_offset = 40 ms (40 slots)`. This proves that the UE received the NTN timing offset from SIB19 and used the same value in NTN timing compensation.
+
+![UE log](images/uelog.png)<br>
+
+*Figure: UE log*
+
+
 
