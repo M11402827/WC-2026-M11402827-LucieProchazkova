@@ -44,7 +44,12 @@
 - Goal: Trace a successful NR Initial Access procedure from cell search to RRC_CONNECTED. Use UE logs and Wireshark MAC-NR PCAP to identify MIB/SIB1, 4-step Random Access, and RRC setup messages. Reconstruct the UE–gNB message sequence and distinguish RAN access from 5GC registration.
 - Delivery: [Link text](https://github.com/M11402827/WC-2026-M11402827-LucieProchazkova/tree/lab5/lab5)
 
+### LAB6: NTN Initial Access and RRC Connection Setup
 
+- Assignment Information: Lab6
+- Deadline : 12:00, Dec. 7
+- Goal: Understand the purpose of F1 handover. Trace a successful UE move from the source DU to the target DU using logs and PCAP evidence.
+- Delivery: [Link text](https://github.com/M11402827/WC-2026-M11402827-LucieProchazkova/tree/lab6/lab6)
 
 
 
