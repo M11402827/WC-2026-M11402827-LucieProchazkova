@@ -171,11 +171,15 @@ I picked:
 
 *Figure: Downlink*
 
+Measuring: 20.7 Mbit/s
+
 ### Step 3: Uplink evidence — 6 points
 
-![Downlink](images/ul.png)<br>
+![Uplink](images/ul.png)<br>
 
-*Figure: Downlink*
+*Figure: Uplink*
+
+Measuring: 12.6 Mbit/s
 
 ### Step 4: Comparison — 3 points
 
@@ -198,9 +202,24 @@ RIC Indication carrying a KPM report (mark that it repeats periodically)
 
 ### Step 1: Draw the full MSC — 7 points
 
+![Diagram with full MSC](images/diagram.png)<br>
+
+*Figure: Diagram with full MSC*
+
+The RIC Control Request was not observed in this lab.
+
 ### Step 2: Separate capability, data and control — 5 points
 
+| Claim | True in this lab? | Your evidence |
+|---|---|---|
+| The gNB supports the KPM Service Model | Yes | `ric.log` line `28`: `Accepting RAN function ID 2 with def = ORAN-E2SM-KPM` |
+| The RIC knows this gNB exists | Yes | `ric.log` line `27`: `E2 SETUP-REQUEST rx ... Node ID 3584 RAN type ngran_gNB` |
+| An xApp receives KPM measurements from this gNB | Yes | `xapp-kpm.log` line `261`: `22 KPM ind_msg` |
+| An xApp changed the gNB scheduler | No | No `RIC Control Request` appears in logs `xapp-kpm.log` line `26` shows a KPM subscription request|
+
 ### Step 3: The message that never appeared — 3 points
+
+No `RIC Control Request` appeared in the logs. So there is no evidence that the xApp sent a RAN control action and tthe absence of a `RIC Control Request` is legit evidence because this lab uses a KPM monitoring xAppp. Its observed role is to connect to measurements and receive periodic KPM Indications.
 
 
 
