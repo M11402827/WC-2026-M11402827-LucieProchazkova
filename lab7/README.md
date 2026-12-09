@@ -107,11 +107,107 @@ The `tx` means the gNB transmittedd the E2 Setup Request to the Near-RT RIC and 
 
 1. Does the xApp `nb_id` match the RIC Node ID from Task 1? Which three places does this value appear in?
 
-   Yes, it does, because the xApp is `nb_id = 3584`, which matches the RIC Node ID `3584` and the gNB ID `0xe00` and the same gNB identity therefore appears in these three places: `gNB_ID = 0xe00`, `Node ID = 3584` , `nb_id = 3584`.
+   Yes, it does match, because the xApp is `nb_id = 3584`, which matches the RIC Node ID `3584` and the gNB ID `0xe00` and the same gNB identity therefore appears in these three places: `gNB_ID = 0xe00`, `Node ID = 3584` , `nb_id = 3584`.
 
 2. The xApp connects to the RIC, not directly to the gNB. Why? Name the interface at each end.
 
    Because the xApp connects to the Near-RT-RIC, because the RIC acts as the intermediary between xApps aand E2 nodes. The xApp communicates with the RIC through the E42 interface and the gNB communicates with the RIC through the E2 interface.
+
+## 8. Run One KPM Measurement Session (data collection, not graded)
+
+## 9. Task 3: KPM Subscription and Indication — 20 points
+
+### Step 1: Subscription evidence — 10 points
+
+![E2 Node Discovery](images/kpm1.png)<br>
+
+*Figure: E2 Node Discovery*
+
+- RAN_FUNC_ID used = 2
+- Which Service Model is that ID? = ORAN-E2SM-KPM
+
+1. Briefly answer: in Task 1 the RIC accepted this RAN Function during E2 Setup. What does the subscription here add that E2 Setup did not already prove?
+
+Because the subscription adds evidence that the xApp actively requested KPM measurements and that the RIC accepted that request and the earlier E2 Setup only proved that the gNB advertised and the RIC accepted support for the KPM RAN Function; it did not prove that an xApp had subscribed to receive periodic KPM reports.
+
+### Step 2: KPM Indication evidence — 10 points
+
+![E2 Node Discovery](images/kpm2.png)<br>
+
+*Figure: KPM Indication evidence*
+
+- KPM ind_msg = 22
+- UE ID type = gNB, amf_ue_ngap_id = 2
+- DRB.UEThpDl = 26925.74 [kbps]
+- DRB.UEThpUl = 154.06 [kbps]
+
+1. What does the arrival of a KPM Indication prove that a Subscription Response alone does not?
+
+The Subscription responsee proves that the the xApp's KPM subscription request was accepted. The incoming of a KPM ind_msg proves that the gNB is generating KPM measurements and that the measurement report got the xApp through the Near-RT RIC.
+
+2. Which two KPI values did you pick, and what does each measure?
+
+I picked:
+- DRB.UEThpDl = 26925.74 kbps measures the UE downlink throughput on the Data Radio Bearer
+- DRB.UEThpUl = 154.06 kbps measures the UE uplink throughput on the Data Radio Bearer
+
+## 10. Task 4: Idle, DL and UL Comparison — 25 points
+
+### Step 1: The three-condition table — 10 points
+
+| Condition | `DRB.UEThpDl` | `DRB.UEThpUl` | `RRU.PrbTotDl` | `RRU.PrbTotUl` | Report number |
+|---|---:|---:|---:|---:|---:|
+| Idle | `0.00 kbps` | `0.00 kbps` | `0 %` | `0 %` | `3` |
+| DL (`-R`) | `26925.74 kbps` | `154.06 kbps` | `23 %` | `2 %` | `22` |
+| UL (no `-R`) | `529.03 kbps` | `21552.25 kbps` | `1 %` | `93 %` | `52` |
+
+![Idle](images/idle.png)<br>
+
+*Figure: Idle*
+
+### Step 2: Downlink evidence — 6 points
+
+![Downlink](images/dl.png)<br>
+
+*Figure: Downlink*
+
+### Step 3: Uplink evidence — 6 points
+
+![Downlink](images/ul.png)<br>
+
+*Figure: Downlink*
+
+### Step 4: Comparison — 3 points
+
+So during the idle condition, both UE throughput values and both PRB utilization values are zero, during the downlink condition, `DRB.UEThpDl` changes, reaching `26925.74 kbps` in report `22` and `DRB.UEThpUl` remains smaller, during the uplink condition, `DRB.UEThpUl` changes most, reaching `21552.25 kbps` in report `52`, while `DRB.UEThpDl` remains smaller. The opposite direction going back is not zero because acknowledgements and control signalling use the opposite direction and the KPM throughput values do not have to be equal to the iperf3 throughput values because they are measured at different layers and over different time window.
+
+## 11. Task 5: Assemble the Procedure and Find Its Boundary — 15 points
+
+Draw a Message Sequence Chart with three lifelines, in this order:
+
+KPM xApp        Near-RT RIC        gNB (E2 Agent)
+Include these messages in the correct order and direction:
+
+E2 Setup Request
+E2 Setup Response
+E42 Setup Request
+E42 Setup Response
+RIC Subscription Request (RAN_FUNC_ID 2)
+RIC Subscription Response
+RIC Indication carrying a KPM report (mark that it repeats periodically)
+
+### Step 1: Draw the full MSC — 7 points
+
+### Step 2: Separate capability, data and control — 5 points
+
+### Step 3: The message that never appeared — 3 points
+
+
+
+
+
+
+
 
 
 
