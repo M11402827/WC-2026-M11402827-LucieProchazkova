@@ -51,7 +51,12 @@
 - Goal: Understand the purpose of F1 handover. Trace a successful UE move from the source DU to the target DU using logs and PCAP evidence.
 - Delivery: [Link text](https://github.com/M11402827/WC-2026-M11402827-LucieProchazkova/tree/lab6/lab6)
 
+### LAB7: O-RAN Near-RT RIC and xApp
 
+- Assignment Information: Lab7
+- Deadline : 12:00, Dec. 14
+- Goal: Connect a gNB to a Near-RT RIC over E2, subscribe an xApp to KPM measurements over E42, and observe how the reported KPIs change across Idle / DL / UL traffic, without touching RAN control.
+- Delivery: [Link text](https://github.com/M11402827/WC-2026-M11402827-LucieProchazkova/tree/lab7/lab7)
 
 
 
