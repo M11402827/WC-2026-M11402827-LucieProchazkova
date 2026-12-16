@@ -93,11 +93,15 @@ Because the SINR is 42.6 dB and indicates good channel quality with very little 
 
 ## 10. Task 3: Bad-Channel KPM Evidence and Comparison — 30 points
 
-![9091](images/16.png)<br>
+![9091Bad](images/16.png)<br>
 
 *Figure: Bad-Channel KPM Evidence*
 
-Basic comparison table — 14 points
+![9090Bad](images/SNIR1.png)<br>
+
+*Figure: Bad-channel SINR Evidence*
+
+#### Basic comparison table — 14 points
 
 | Metric | Good channel (Task 2) | Bad channel |
 |---|---:|---:|
@@ -107,14 +111,16 @@ Basic comparison table — 14 points
 | `RRU.PrbTotDl` | `68 %` | `68 %` |
 | `DRB.RlcSduDelayDl` | `71727.94 μs` | `329147.30 μs` |
 
-Shift in the MCS distribution — 16 points
+The bad-channel lower performance, because the SINR dropped from 42.6 dB to 10.6 dB and downlink throughput changed from 14613.02 kbps to 5592.20 kbps and the RLC downlink delay changed from 71727.94 μs to 329147.30 μs. The `RRU.PrbTotDl` remained at 68%, showing that similar PRB does not mean similar throughput.
+
+#### Shift in the MCS distribution — 16 points
 
 - Good channel: bin with the largest count (BinZ) = —, approximate count =  —
 - Bad channel: bin with the largest count (BinZ) =  —, approximate count =  —
 - In the bad-channel log, which bins have counts at least ten times those of the same bins in the good-channel log?
 - List the bin numbers:  —
 
-This was not measured. The CARR.PDSCHMCSDist was not available in the generated KPM logs. Ihe OAI v2.4.0 gNB KPM implementation showed that this measurement is not implemented by the gNB, so the requested MCS-bin comparison could not be performed with this build.
+This was not measured. The CARR.PDSCHMCSDist was not available in the generated KPM logs. Ihe OAI v2.4.0 gNB KPM implementation showed that this measurement is not implemented by the gNB, so the requested MCS-bin comparison could not be performed with this build. But the channel degradation is visible in the available measurements: UE SINR changed from 42.6 dB to 10.6 dB and the DRB.UEThpDl changed from 14613.02 kbps to 5592.20 kbps and DRB.RlcSduDelayDl changed from 71727.94 μs to 329147.30 μs.
 
 ## 11. Task 4: Why PRB Utilization Alone Cannot Explain the Throughput Drop — 20 points
 
