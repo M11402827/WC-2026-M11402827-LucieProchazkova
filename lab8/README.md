@@ -44,11 +44,11 @@ Every question requires screenshots and a brief explanation.
 
 ## 6. Task 1: Confirm the Channel Models Are Active — 15 points
 
-![9090](images/9090.png)<br>
+![Port](images/9090.png)<br>
 
 *Figure: Configured telnet port 9090*
 
-![9091](images/9091.png)<br>
+![Port1](images/9091.png)<br>
 
 *Figure: Configured telnet port 9091*
 
@@ -76,7 +76,7 @@ Because the two channel models are applied to receive direction, so the gNB rece
 
 *Figure: KPM Evidence*
 
-![9090](images/snir.png)<br>
+![9090](images/SNIR.png)<br>
 
 *Figure: SINR Evidence*
 
@@ -109,6 +109,13 @@ Basic comparison table — 14 points
 
 Shift in the MCS distribution — 16 points
 
+Good channel: bin with the largest count (BinZ) = —, approximate count =  —
+Bad channel: bin with the largest count (BinZ) =  —, approximate count =  —
+In the bad-channel log, which bins have counts at least ten times those of the same bins in the good-channel log?
+List the bin numbers:  —
+
+This was not measured. The CARR.PDSCHMCSDist was not available in the generated KPM logs. Ihe OAI v2.4.0 gNB KPM implementation showed that this measurement is not implemented by the gNB, so the requested MCS-bin comparison could not be performed with this build.
+
 ## 11. Task 4: Why PRB Utilization Alone Cannot Explain the Throughput Drop — 20 points
 
 Good channel: DRB.UEThpDl ÷ RRU.PrbTotDl = 14613.02 ÷ 68 = 214.90 kbps per 1% PRB utilization
@@ -118,8 +125,16 @@ Ratio (good ÷ bad) ≈ 214.90 ÷ 82.24 ≈ 2.61 times
 Short answers:
 
 - What incorrect conclusion might someone draw by looking only at RRU.PrbTotDl, given that the good-channel and bad-channel values are actually very close?
+
+If we look only at RRU.PrbTotDl, we conclude that the good and bad channels perform the same 68% of the available downlink PRBs. But this is not truw, because the achieved throughput is lower.
+
 - Which field or fields contain the evidence that distinguishes the two channel conditions?
+
+The parameters: SINR changed 42.6 dB to 10.6 dB, throughput changed 14613.02 kbps to 5592.20 kbps and RLC delay changed from 71727.94 μs to 329147.30 μs.
+
 - Which conclusion from Lab 7 is being demonstrated again here in a different situation?
+
+Here is the same conclusion from Lab 7, because the PRB utilization alone does not determine throughput. 
 
 ## 12. Task 5: What This Experiment Demonstrates, and What It Does Not — 15 points
 
