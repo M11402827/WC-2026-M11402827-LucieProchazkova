@@ -48,7 +48,7 @@ Every question requires screenshots and a brief explanation.
 
 *Figure: Configured telnet port 9090*
 
-![9090](images/9091.png)<br>
+![9091](images/9091.png)<br>
 
 *Figure: Configured telnet port 9091*
 
@@ -111,6 +111,25 @@ Shift in the MCS distribution — 16 points
 
 ## 11. Task 4: Why PRB Utilization Alone Cannot Explain the Throughput Drop — 20 points
 
+Good channel: DRB.UEThpDl ÷ RRU.PrbTotDl = 14613.02 ÷ 68 = 214.90 kbps per 1% PRB utilization
+Bad channel: DRB.UEThpDl ÷ RRU.PrbTotDl = 5592.20 ÷ 68 = 82.24 kbps per 1% PRB utilization
+Ratio (good ÷ bad) ≈ 214.90 ÷ 82.24 ≈ 2.61 times
+
+Short answers:
+
+- What incorrect conclusion might someone draw by looking only at RRU.PrbTotDl, given that the good-channel and bad-channel values are actually very close?
+- Which field or fields contain the evidence that distinguishes the two channel conditions?
+- Which conclusion from Lab 7 is being demonstrated again here in a different situation?
+
 ## 12. Task 5: What This Experiment Demonstrates, and What It Does Not — 15 points
 
- 
+| Statement | Supported by this experiment? | Your evidence |
+|---|---|---|
+| Increasing `noise_power_dB` degrades the quality of the downlink signal received by the UE | Yes | noise_power_dB changed `-60 dB` -> `-5 dB`, UE SS-SINR changed `42.6 dB` -> `10.6 dB`. |
+| This experiment proves that a weaker signal in the real world will always cause exactly the same proportional drop in throughput | No | It only demonstrate the behavior of this simulation. |
+| `RRU.PrbTotDl` alone can determine whether channel quality is good or bad | No | `RRU.PrbTotDl` ->`68%` but the throughput dropped from `14613.02 kbps` to `5592.20 kbps` and SINR dropped from `42.6 dB` to `10.6 dB` |
+| This AWGN channel model simulates real-world multipath fading | No | We changed only `noise_power_dB`. Multipath fading was not used.|
+
+- Short answer: Besides noise_power_dB, which parameter names appear in the help text for channelmod modify? Why were they not used in this experiment?
+
+These paraeters appear in the help text: `noise_power_dB`, `channelmod modify` -> `riceanf`, `aoa`, `randaoa`, `ploss`, `offset` and `forgetf`. They were not used because this experiment was designed to isolate the effect of changing the noise level while keeping the other channel characteristics unchanged.
