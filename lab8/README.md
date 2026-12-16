@@ -28,24 +28,89 @@ After completing this lab, you should be able to:
 - telnet client:	Required	which telnet
 - OAI telnetsrv library:	Not built by default; requires a one-time additional build	See Section 3.2
 
-## 4. Start the System and Collect Data
+## 4. Start the System
+
+`ip -br addr show oaitun_ue1`
+
+Record the UE IP address; you will need it later:
+
+![UE IP address](images/ip.png)<br>
+
+*Figure: UE IP address*
 
 ## 5. Submission Format
 
-## 6. Task 1: E2 Setup and gNB Identity — 25 points
+Every question requires screenshots and a brief explanation.
 
-### Step 1: Read the configured identity — 8 points
+## 6. Task 1: Confirm the Channel Models Are Active — 15 points
 
-![Configured identity](images/configured_identity.png)<br>
+![9090](images/9090.png)<br>
 
-*Figure: Configured identity*
+*Figure: Configured telnet port 9090*
 
-- `gNB_ID (hexadecimal) = 0xe00`
-- `MCC = 208`      `MNC = 99`
-- `Near-RT RIC IP = 127.0.0.1`
-- `SM library path = /usr/local/lib/flexric/`
-- `gNB_ID in decimal = 3584`
+![9090](images/9091.png)<br>
 
-Briefly answer: how do a hexadecimal gNB ID and a decimal RIC Node ID identify the same gNB?
+*Figure: Configured telnet port 9091*
 
-The hexadecimal gNB ID is `0xe00` and tthe decimall RIC Node ID is `3584` and they identify the same gNB because they are the same numerical value only represented in 
+#### gNB side — telnet port 9090
+
+- Model index in use by the gNB (port 9090, owner = rfsimulator) = `1`
+- Model name = `rfsimu_channel_ue0`
+- Current noise_power_dB = `-60`
+
+#### UE side — telnet port 9091
+
+- Model index in use by the UE (port 9091, owner = rfsimulator) = `0`
+- Model name = `rfsimu_channel_enB0`
+- Current noise_power_dB = `-60`
+
+- Short answer: The same channelmod_rfsimu.conf defines both rfsimu_channel_enB0 and rfsimu_channel_ue0, but only one model on each side is marked owner: rfsimulator. What does this tell you about how the channel models are applied to the uplink and downlink directions?
+
+Because the two channel models are applied to receive direction, so the gNB receives uplink transmissions, so it uses `rfsimu_channel_ue0`, which is model 1. The UE receives downlink transmissions, so it uses `rfsimu_channel_enB0`, which is model 0.
+
+## 7. Run the Good-Channel KPM Measurement (data collection, not graded)
+
+## 8. Task 2: Good-Channel KPM Evidence — 20 points
+
+![9090](images/21.png)<br>
+
+*Figure: KPM Evidence*
+
+![9090](images/snir.png)<br>
+
+*Figure: SINR Evidence*
+
+- SINR in the UE log = 42.6 dB
+- Peak DRB.UEThpDl received by KPM during this period = 14613.02 kbps
+- Corresponding RRU.PrbTotDl = 68 %
+- Corresponding DRB.RlcSduDelayDl = 71727.94 μs
+
+- Short answer: What channel quality would you expect from this SINR value? Is that expectation consistent with the throughput and PRB utilization reported by KPM?
+
+Because the SINR is 42.6 dB and indicates good channel quality with very little interference or noise. The UE reached a high downlink throughput of 14613.02 kbps and using 68% of the available downlink PRBs.
+
+## 9. Degrade the Channel and Measure Again (data collection, not graded)
+
+## 10. Task 3: Bad-Channel KPM Evidence and Comparison — 30 points
+
+![9091](images/16.png)<br>
+
+*Figure: Bad-Channel KPM Evidence*
+
+Basic comparison table — 14 points
+
+| Metric | Good channel (Task 2) | Bad channel |
+|---|---:|---:|
+| `noise_power_dB` set via telnet | `-60 dB` | `-5 dB` |
+| SINR in the UE log | `42.6 dB` | `10.6 dB` |
+| Peak `DRB.UEThpDl` | `14613.02 kbps` | `5592.20 kbps` |
+| `RRU.PrbTotDl` | `68 %` | `68 %` |
+| `DRB.RlcSduDelayDl` | `71727.94 μs` | `329147.30 μs` |
+
+Shift in the MCS distribution — 16 points
+
+## 11. Task 4: Why PRB Utilization Alone Cannot Explain the Throughput Drop — 20 points
+
+## 12. Task 5: What This Experiment Demonstrates, and What It Does Not — 15 points
+
+ 
