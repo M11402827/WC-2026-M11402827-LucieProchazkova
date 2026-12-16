@@ -58,6 +58,13 @@
 - Goal: Connect a gNB to a Near-RT RIC over E2, subscribe an xApp to KPM measurements over E42, and observe how the reported KPIs change across Idle / DL / UL traffic, without touching RAN control.
 - Delivery: [Link text](https://github.com/M11402827/WC-2026-M11402827-LucieProchazkova/tree/lab7/lab7)
 
+### LAB8: Channel Models and KPM Observation
+
+- Assignment Information: Lab8
+- Deadline : 12:00, Dec. 21
+- Goal: Use the channel model to create good and bad downlink conditions. Compare KPM measurements to see how channel quality affects throughput and MCS.
+- Delivery: [Link text](https://github.com/M11402827/WC-2026-M11402827-LucieProchazkova/tree/lab8/lab8)
+
 
 
 
