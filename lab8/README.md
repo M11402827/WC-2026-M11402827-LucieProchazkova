@@ -109,18 +109,18 @@ Basic comparison table — 14 points
 
 Shift in the MCS distribution — 16 points
 
-Good channel: bin with the largest count (BinZ) = —, approximate count =  —
-Bad channel: bin with the largest count (BinZ) =  —, approximate count =  —
-In the bad-channel log, which bins have counts at least ten times those of the same bins in the good-channel log?
-List the bin numbers:  —
+- Good channel: bin with the largest count (BinZ) = —, approximate count =  —
+- Bad channel: bin with the largest count (BinZ) =  —, approximate count =  —
+- In the bad-channel log, which bins have counts at least ten times those of the same bins in the good-channel log?
+- List the bin numbers:  —
 
 This was not measured. The CARR.PDSCHMCSDist was not available in the generated KPM logs. Ihe OAI v2.4.0 gNB KPM implementation showed that this measurement is not implemented by the gNB, so the requested MCS-bin comparison could not be performed with this build.
 
 ## 11. Task 4: Why PRB Utilization Alone Cannot Explain the Throughput Drop — 20 points
 
-Good channel: DRB.UEThpDl ÷ RRU.PrbTotDl = 14613.02 ÷ 68 = 214.90 kbps per 1% PRB utilization
-Bad channel: DRB.UEThpDl ÷ RRU.PrbTotDl = 5592.20 ÷ 68 = 82.24 kbps per 1% PRB utilization
-Ratio (good ÷ bad) ≈ 214.90 ÷ 82.24 ≈ 2.61 times
+- Good channel: DRB.UEThpDl ÷ RRU.PrbTotDl = 14613.02 ÷ 68 = 214.90 kbps per 1% PRB utilization
+- Bad channel: DRB.UEThpDl ÷ RRU.PrbTotDl = 5592.20 ÷ 68 = 82.24 kbps per 1% PRB utilization
+- Ratio (good ÷ bad) ≈ 214.90 ÷ 82.24 ≈ 2.61 times
 
 Short answers:
 
